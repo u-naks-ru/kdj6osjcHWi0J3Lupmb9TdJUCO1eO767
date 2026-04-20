@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Удостоверение НАКС — Гришаев Сергей Александрович</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #dce1e8;
+            font-family: 'Tahoma', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+
+        .certificate-wrapper {
+            max-width: 1100px;
+            width: 100%;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .cert-content {
+            padding: 28px 30px 35px 30px;
+        }
+
+        /* блок с галочкой и датой */
+        .valid-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        /* ТОЛСТАЯ СВЕТЛО-ЗЕЛЁНАЯ ГАЛОЧКА — БЕЗ ФОНА */
+        .green-check {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .green-check svg {
+            width: 18px;
+            height: 18px;
+            display: block;
+        }
+        .green-check svg path {
+            stroke: #66bb6a;        /* светло-зелёный цвет */
+            stroke-width: 4;        /* толстая линия */
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+        }
+
+        .valid-text {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #454545;
+            letter-spacing: 0.2px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .registry-block {
+            margin-bottom: 18px;
+        }
+
+        .registry-title {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #008000;
+            margin-bottom: 8px;
+            letter-spacing: 0.2px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .person-name {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #454545;
+            margin-bottom: 4px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .company-detail {
+            font-size: 9.5px;
+            color: #454545;
+            margin-bottom: 5px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .cert-id {
+            font-family: 'Tahoma', 'Courier New', monospace;
+            font-size: 9.5px;
+            color: #454545;
+        }
+
+        .rd-section {
+            margin-bottom: 18px;
+        }
+
+        .rd-header {
+            font-size: 9.5px;
+            font-weight: 800;
+            color: #454545;
+            margin-bottom: 6px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .rd-codes {
+            font-size: 9.5px;
+            font-family: 'Tahoma', 'Consolas', monospace;
+            color: #454545;
+        }
+
+        /* Область распространения (синий) - теперь кликабельный заголовок */
+        .scope-header {
+            font-size: 9.5px;
+            font-weight: 700;
+            color: #2775C7;
+            margin: 12px 0 6px 0;
+            letter-spacing: 0.2px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            cursor: pointer;
+            user-select: none;
+            display: inline-block;
+        }
+        /* чтобы курсор был pointer при наведении */
+        .scope-header:hover {
+            text-decoration: underline;
+        }
+
+        /* контейнер для скрываемой области (таблица + возможно будущие элементы) */
+        .toggleable-area {
+            transition: all 0.2s ease;
+        }
+        /* класс для скрытого состояния */
+        .toggleable-area.hidden {
+            display: none;
+        }
+
+        .params-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 9.5px;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+            margin-bottom: 12px;
+        }
+
+        .params-table th,
+        .params-table td {
+            border: none;
+            padding: 6px 8px;
+            vertical-align: top;
+            text-align: left;
+            background: transparent;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        .params-table th {
+            font-weight: 700;
+            color: #454545;
+            font-size: 9.5px;
+        }
+
+        .params-table td {
+            color: #454545;
+            line-height: 1.4;
+            font-size: 9.5px;
+            font-weight: 400;
+        }
+
+        .footer-note {
+            font-size: 9.5px;
+            color: #454545;
+            margin-top: 12px;
+            text-align: center;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        @media (max-width: 750px) {
+            .cert-content {
+                padding: 15px;
+            }
+            .params-table th, 
+            .params-table td {
+                font-size: 9.5px;
+                padding: 4px 6px;
+            }
+            .person-name {
+                font-size: 9.5px;
+            }
+            .green-check svg {
+                width: 16px;
+                height: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="certificate-wrapper">
+    <div class="cert-content">
+        <!-- ТОЛСТАЯ СВЕТЛО-ЗЕЛЁНАЯ ГАЛОЧКА — БЕЗ ФОНА -->
+        <div class="valid-badge">
+            <span class="green-check">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12L10 17L19 7" stroke="#66bb6a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span class="valid-text">Удостоверение действительно до 31.03.2025</span>
+        </div>
+
+        <!-- В реестр НАКС внесено (зеленый) -->
+        <div class="registry-block">
+            <div class="registry-title">В реестр НАКС внесено</div>
+            <div class="person-name">Гришаев Сергей Александрович</div>
+            <div class="company-detail">ООО СПХ "Синергия", Сварщик 6 разряда</div>
+            <div class="cert-id">СУР-24АЦ-I-13925</div>
+        </div>
+
+        <!-- Блок РД -->
+        <div class="rd-section">
+            <div class="rd-header">РД</div>
+            <div class="rd-codes">
+                НГДО(1,2,3,4,5,12,13), ОХНВП(1,2,4,15,16), СК(1,2,3)
+            </div>
+        </div>
+
+        <!-- Область распространения (синяя) - кликабельная, при нажатии переключает видимость нижней части -->
+        <div class="scope-header" id="toggleScopeBtn">Область распространения >></div>
+
+        <!-- ВСЯ НИЖНЯЯ ЧАСТЬ: таблица с параметрами, которая будет скрываться/показываться -->
+        <div class="toggleable-area" id="toggleableArea">
+            <table class="params-table">
+                <thead>
+                    <tr>
+                        <th>Параметры сварки</th>
+                        <th>Область распространения</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Вид (способ) сварки (наплавки)</td>
+                        <td>РД</td>
+                    </tr>
+                    <tr>
+                        <td>Вид деталей</td>
+                        <td>Т(Т), Л(Р), Т(Т)+Л(Р)</td>
+                    </tr>
+                    <tr>
+                        <td>Типы швов</td>
+                        <td>СШ(BW), УШ(FW)</td>
+                    </tr>
+                    <tr>
+                        <td>Группа свариваемого материала</td>
+                        <td>M03(W03), М01(W01), M03(W03)+М01(W01)</td>
+                    </tr>
+                    <tr>
+                        <td>Сварочные материалы</td>
+                        <td>А(А), РА(RA), Р(R), РБ(RB), РЦ(RC), Б(В)</td>
+                    </tr>
+                    <tr>
+                        <td>Толщина деталей, мм</td>
+                        <td>М01: от 3 мм и выше; М03, М03+М01: от 5 мм и выше</td>
+                    </tr>
+                    <tr>
+                        <td>Наружный диаметр, мм</td>
+                        <td>М01: от 28,5 мм и выше; М03, М03+М01: от 79,5 мм и выше</td>
+                    </tr>
+                    <tr>
+                        <td>Положение при сварке</td>
+                        <td>Т(Т): Н1(РА), Н2(РВ), П2(PD), В1(PF), Г(PС), H45(H-L045); Л(Р)+T(T): Н2(РВ), В1(PF), П2(PD), H45(H-L045); Л(Р): H1(PA), Г(PС), В1(PF), П1(PЕ), H2(PB), П2(PD)</td>
+                    </tr>
+                    <tr>
+                        <td>Вид соединения</td>
+                        <td>ос(бп,сп) ss(nb,mb); дс(зк,бз) bs(gg,ng)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function() {
+        // Получаем элемент заголовка (синяя фраза)
+        const toggleBtn = document.getElementById('toggleScopeBtn');
+        // Получаем контейнер, который нужно скрывать/показывать (нижняя часть: таблица)
+        const toggleArea = document.getElementById('toggleableArea');
+
+        // Начальное состояние: всё видно (показываем, без дополнительных классов)
+        // Убедимся, что hidden-класс отсутствует
+        toggleArea.classList.remove('hidden');
+
+        // Функция переключения видимости
+        function toggleScope() {
+            if (toggleArea.classList.contains('hidden')) {
+                // Показываем нижнюю часть
+                toggleArea.classList.remove('hidden');
+            } else {
+                // Скрываем нижнюю часть
+                toggleArea.classList.add('hidden');
+            }
+        }
+
+        // Добавляем обработчик клика на заголовок "Область распространения >>"
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', toggleScope);
+        }
+    })();
+</script>
+</body>
+</html>
